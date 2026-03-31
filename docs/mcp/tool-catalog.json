@@ -1,0 +1,112 @@
+{
+  "name": "lorenz-mcp",
+  "version": "0.1.0",
+  "transport": "remote-http",
+  "auth": {
+    "client_to_mcp": "Authorization: Bearer <LORENZ_MCP_AUTH_TOKEN>",
+    "mcp_to_backend": "X-Api-Key: <LORENZ_MCP_BACKEND_API_KEY>"
+  },
+  "workspace_model": {
+    "mode": "single-workspace-per-deployment",
+    "workspace_input_allowed": false,
+    "binding_validation": true
+  },
+  "tools": [
+    {
+      "name": "get_workspace_context",
+      "category": "workspace",
+      "backend_endpoint": "/api/workspaces/current/",
+      "description": "Return the workspace currently bound to this MCP deployment."
+    },
+    {
+      "name": "get_order_statistics",
+      "category": "orders",
+      "backend_endpoint": "/api/shopping/orders/statistics/",
+      "description": "Return total, status, and channel order counts."
+    },
+    {
+      "name": "search_orders",
+      "category": "orders",
+      "backend_endpoint": "/api/shopping/orders/",
+      "description": "Search orders by order number, recipient, phone, or product info."
+    },
+    {
+      "name": "search_products",
+      "category": "products",
+      "backend_endpoint": "/api/products/assistant-search/",
+      "description": "Lightweight product search for AI/MCP usage."
+    },
+    {
+      "name": "get_inventory_status",
+      "category": "products",
+      "backend_endpoint": "/api/products/summary/",
+      "description": "Return inventory summary counts."
+    },
+    {
+      "name": "get_stock_alerts",
+      "category": "products",
+      "backend_endpoint": "/api/products/assistant-stock-alerts/",
+      "description": "Return stock alert groups and recent negative movement context."
+    },
+    {
+      "name": "get_sales_ranking",
+      "category": "products",
+      "backend_endpoint": "/api/products/outbound-analytics/ranking/",
+      "description": "Return outbound sales ranking for a recent date range."
+    },
+    {
+      "name": "search_customers",
+      "category": "customers",
+      "backend_endpoint": "/api/customers/assistant-search/",
+      "description": "Lightweight customer search for AI/MCP usage."
+    },
+    {
+      "name": "get_cs_summary",
+      "category": "support",
+      "backend_endpoint": "/api/channeltalk/chats/assistant-summary/",
+      "description": "Return unified CS summary for ChannelTalk, Naver, and Imweb."
+    },
+    {
+      "name": "search_cs_inquiries",
+      "category": "support",
+      "backend_endpoint": "/api/channeltalk/chats/assistant-search/",
+      "description": "Search unified CS inquiries by keyword."
+    },
+    {
+      "name": "get_shipping_stats",
+      "category": "shipping",
+      "backend_endpoint": "/api/shipping/unified/stats/",
+      "description": "Return unified shipping stats across orders and external shipments."
+    },
+    {
+      "name": "get_shipping_dashboard",
+      "category": "shipping",
+      "backend_endpoint": "/api/shipping/dashboard/",
+      "description": "Return higher-level shipping dashboard metrics."
+    },
+    {
+      "name": "get_return_statistics",
+      "category": "claims",
+      "backend_endpoint": "/api/ordering/return-requests/statistics/",
+      "description": "Return return, exchange, and claim summary statistics."
+    },
+    {
+      "name": "get_b2b_orders",
+      "category": "operations",
+      "backend_endpoint": "/api/b2b/orders/",
+      "description": "Return recent B2B orders."
+    },
+    {
+      "name": "get_purchase_orders",
+      "category": "operations",
+      "backend_endpoint": "/api/ordering/purchase-orders/",
+      "description": "Return recent purchase orders."
+    },
+    {
+      "name": "get_automation_status",
+      "category": "automation",
+      "backend_endpoint": "/api/dashboard/ or /api/tasks/",
+      "description": "Return recent automation and crawling task status."
+    }
+  ]
+}
